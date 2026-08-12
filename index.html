@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivia Blink</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="main-container">
+
+    <!-- Header -->
+    <header class="header-card">
+      <h1 class="header-title">Trivia Blink</h1>
+      <p class="header-subtitle">Demuestra cuánto sabes sobre BLACKPINK</p>
+    </header>
+
+    <!-- Galería y Contador -->
+    <section class="hero-card">
+      <div class="gallery-wrapper">
+        <div class="img-wrapper">
+          <img src="imagen1.jpg" alt="image1">
+        </div>
+        <div class="img-wrapper">
+          <img src="imagen2.jpg" alt="image2">
+        </div>
+      </div>
+
+      <div class="score-counter-placeholder">
+        <span class="score-label">Respuestas Correctas:</span>
+        <span class="score-value">0 / 4</span>
+      </div>
+    </section>
+
+    <!-- Contenedor Principal de Preguntas (sin <form>) -->
+    <main class="quiz-container">
+      <div class="question-block"></div>
+      <div class="question-block"></div>
+      <div class="question-block"></div>
+      <div class="question-block"></div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-reset" onclick="reiniciarTrivia()">Reiniciar</button>
+      </div>
+    </main>
+
+    <div id="resultado-mensaje" class="result-card hidden">
+      <h3 id="mensaje-titulo"></h3>
+      <p id="mensaje-texto"></p>
+      <span id="mensaje-coreano"></span>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer-card">
+      <h2>GRACIAS POR PARTICIPAR</h2>
+      <p>BLACKPINK IN YOUR AREA</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

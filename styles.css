@@ -1,0 +1,312 @@
+:root {
+  --bg-pink: #ff7597;
+  --card-pink: #ff85a2;
+  --light-pink: #ffdae3;
+  --dark-pink: #e04368;
+  --black: #1a1a1a;
+  --white: #ffffff;
+  --border-dark: #1a1a1a;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-pink);
+  color: var(--black);
+  min-height: 100vh;
+  padding: 30px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Cabecera Principal */
+.header-card {
+  background-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  border: 3px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.header-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--black);
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.6);
+}
+
+.header-subtitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 6px;
+  color: var(--black);
+}
+
+/* Galería de Imágenes y Contador */
+.hero-card {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 3px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.img-wrapper {
+  flex: 1;
+  min-width: 260px;
+  max-width: 360px;
+  height: 220px;
+  border: 3px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: #000;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Contador de Puntos */
+.score-counter-placeholder {
+  width: 100%;
+  background: var(--white);
+  border: 2.5px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.score-label {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--black);
+  text-transform: uppercase;
+}
+
+.score-value {
+  background-color: var(--dark-pink);
+  color: var(--white);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 900;
+  font-size: 1.1rem;
+  border: 2px solid var(--border-dark);
+}
+
+/* Contenedor Principal de la Trivia */
+.quiz-container {
+  background-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border: 3px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Bloques de Preguntas */
+.question-block {
+  background: rgba(255, 255, 255, 0.85);
+  border: 2.5px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.question-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--black);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.q-badge {
+  background-color: var(--dark-pink);
+  color: var(--white);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+/* Botones de Opciones de Respuesta */
+.option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  background-color: var(--white);
+  border: 2px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--black);
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.option-btn:hover {
+  background-color: var(--light-pink);
+  transform: translateY(-1px);
+}
+
+/* Estado cuando la opción es seleccionada por el usuario */
+.option-btn.selected {
+  background-color: var(--light-pink);
+  border-color: var(--dark-pink);
+  color: var(--dark-pink);
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px var(--dark-pink);
+}
+
+/* Botones de Acción (Reiniciar) */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.btn {
+  padding: 14px 28px;
+  border: 2.5px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+.btn-reset {
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.btn-reset:hover {
+  background-color: var(--dark-pink);
+  color: var(--white);
+  border-color: var(--border-dark);
+}
+
+/* Pie de Página */
+.footer-card {
+  background-color: rgba(255, 255, 255, 0.25);
+  border: 3px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.footer-card h2 {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--black);
+}
+
+.footer-card p {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-top: 2px;
+  letter-spacing: 1px;
+}
+
+/* Tarjeta de Mensaje Final */
+.result-card {
+  background-color: rgba(255, 255, 255, 0.35);
+  border: 3px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.result-card.hidden {
+  display: none;
+}
+
+#mensaje-titulo {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--black);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#mensaje-texto {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--black);
+  text-transform: uppercase;
+}
+
+#mensaje-coreano {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-top: 4px;
+}
