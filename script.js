@@ -77,7 +77,6 @@ function manejarClicOpcion(evento) {
 
   // Si el elemento cliqueado no es un botón de opción, no hace nada
   if (!botonSeleccionado) return;
-
   const indicePregunta = parseInt(botonSeleccionado.dataset.pregunta, 10);
   const esCorrecta = botonSeleccionado.dataset.correcta === "true";
 
@@ -127,7 +126,7 @@ function reiniciarTrivia() {
   const todosLosBotones = document.querySelectorAll(".option-btn");
   todosLosBotones.forEach((btn) => btn.classList.remove("selected"));
 
-  tarjetaMensaje.classList.add("hidden");
+  tarjetaMensaje.style.display = "none";
   actualizarContador();
 }
 
