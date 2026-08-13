@@ -33,15 +33,17 @@
       </div>
     </section>
 
-    <!-- Contenedor Principal de Preguntas (sin <form>) -->
-    <main class="quiz-container">
+    <!-- Contenedor Principal de Preguntas -->
+    <!-- CAMBIO 1: Se añade id="preguntas-container" -->
+    <main class="quiz-container" id="preguntas-container">
       <div class="question-block"></div>
       <div class="question-block"></div>
       <div class="question-block"></div>
       <div class="question-block"></div>
 
       <div class="form-actions">
-        <button type="button" class="btn btn-reset" onclick="reiniciarTrivia()">Reiniciar</button>
+        <!-- CAMBIO 2: Se añade id="btn-reiniciar" y se elimina el onclick -->
+        <button type="button" class="btn btn-reset" id="btn-reiniciar">Reiniciar</button>
       </div>
     </main>
 
@@ -55,6 +57,7 @@
     <footer class="footer-card">
       <h2>GRACIAS POR PARTICIPAR</h2>
       <p>BLACKPINK IN YOUR AREA</p>
+      <p>Desarrollado por Karen Urdaneta</p>
     </footer>
 
   </div>

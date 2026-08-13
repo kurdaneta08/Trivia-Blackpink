@@ -1,4 +1,16 @@
-// Arreglos de respuestas definidos como constantes
+// ==========================================
+// 1. SELECTORES Y VARIABLES DE ESTADO / DATOS
+// ==========================================
+
+// Selectores del DOM
+const contenedorPreguntas = document.getElementById("preguntas-container"); // Contenedor padre de los bloques de preguntas
+const tarjetaMensaje = document.getElementById("resultado-mensaje");
+const tituloMensaje = document.getElementById("mensaje-titulo");
+const textoMensaje = document.getElementById("mensaje-texto");
+const coreanoMensaje = document.getElementById("mensaje-coreano");
+const btnReiniciar = document.getElementById("btn-reiniciar");
+
+// Datos de la trivia (Constantes)
 const pregunta1 = [
   { texto: "2015", esCorrecta: false },
   { texto: "2016", esCorrecta: true },
@@ -35,104 +47,126 @@ const enunciados = [
 ];
 
 const todasLasPreguntas = [pregunta1, pregunta2, pregunta3, pregunta4];
+
+// Estado dinámico de la aplicación
 const resultados = [false, false, false, false];
 
-// 1. Renderizar las preguntas
-function mostrarPreguntas() {
-  const bloques = document.querySelectorAll(".question-block");
 
-  todasLasPreguntas.forEach(function(opcionesRespuesta, indicePregunta) {
-    const bloqueActual = bloques[indicePregunta];
+// ==========================================
+// 2. EVENTOS (addEventListener)
+// ==========================================
 
-    if (bloqueActual) {
-      let botonesHTML = "";
-
-      opcionesRespuesta.forEach(function(opcion) {
-        botonesHTML += 
-          '<button type="button" class="option-btn" onclick="seleccionarOpcion(' + 
-            indicePregunta + ', ' + opcion.esCorrecta + ', this)">' + 
-            opcion.texto + 
-          '</button>';
-      });
-
-      bloqueActual.innerHTML = 
-        '<div class="question-title">' +
-          '<span class="q-badge">' + (indicePregunta + 1) + '</span>' +
-          enunciados[indicePregunta] +
-        '</div>' +
-        '<div class="options-grid">' +
-          botonesHTML +
-        '</div>';
-    }
-  });
+// Evento para capturar los clics en los botones de las opciones (Delegación de eventos)
+if (contenedorPreguntas) {
+  contenedorPreguntas.addEventListener("click", manejarClicOpcion);
 }
 
-// 2. Manejar selección de opciones
+// Evento para reiniciar la trivia
+if (btnReiniciar) {
+  btnReiniciar.addEventListener("click", reiniciarTrivia);
+}
+
+
+// ==========================================
+// 3. FUNCIONES
+// ==========================================
+
+// Manejador del evento de clic en cualquier botón de opción
+function manejarClicOpcion(evento) {
+  const botonSeleccionado = evento.target.closest(".option-btn");
+
+  // Si el elemento cliqueado no es un botón de opción, no hace nada
+  if (!botonSeleccionado) return;
+
+  const indicePregunta = parseInt(botonSeleccionado.dataset.pregunta, 10);
+  const esCorrecta = botonSeleccionado.dataset.correcta === "true";
+
+  seleccionarOpcion(indicePregunta, esCorrecta, botonSeleccionado);
+}
+
+// Procesa la opción seleccionada y actualiza estilos
 function seleccionarOpcion(indicePregunta, esCorrecta, botonSeleccionado) {
   resultados[indicePregunta] = esCorrecta;
 
   const contenedorOpciones = botonSeleccionado.parentElement;
   const botonesDelGrupo = contenedorOpciones.querySelectorAll(".option-btn");
 
-  botonesDelGrupo.forEach(function(btn) {
-    btn.classList.remove("selected");
-  });
-
+  botonesDelGrupo.forEach((btn) => btn.classList.remove("selected"));
   botonSeleccionado.classList.add("selected");
+
   actualizarContador();
 }
 
-// 3. Calcular puntaje y mostrar mensaje final correspondiente
+// Calcula puntaje y actualiza la tarjeta de mensaje
 function actualizarContador() {
-  let correctas = 0;
+  const correctas = resultados.filter((esCorrecta) => esCorrecta === true).length;
 
-  resultados.forEach(function(esCorrecta) {
-    if (esCorrecta === true) {
-      correctas++;
-    }
-  });
+  document.querySelector(".score-value").textContent = `${correctas} / ${todasLasPreguntas.length}`;
 
-  document.querySelector(".score-value").textContent = correctas + " / " + todasLasPreguntas.length;
-
-  // Elementos de la tarjeta de mensaje
-  const tarjetaMensaje = document.getElementById("resultado-mensaje");
-  const titulo = document.getElementById("mensaje-titulo");
-  const texto = document.getElementById("mensaje-texto");
-  const coreano = document.getElementById("mensaje-coreano");
-
-  // Mostrar el contenedor de mensaje
   tarjetaMensaje.classList.remove("hidden");
 
-  // Evaluación de puntajes según la imagen
   if (correctas === 4) {
-    titulo.textContent = "TODAS LAS RESPUESTAS CORRECTAS";
-    texto.textContent = "FELICIDADES ERES TODA UNA BLINK";
-    coreano.textContent = "아주 좋아";
+    tituloMensaje.textContent = "TODAS LAS RESPUESTAS CORRECTAS";
+    textoMensaje.textContent = "FELICIDADES ERES TODA UNA BLINK";
+    coreanoMensaje.textContent = "아주 좋아";
   } else if (correctas === 2 || correctas === 3) {
-    titulo.textContent = "2 A 3 RESPUESTAS CORRECTAS";
-    texto.textContent = "SIGUE INVESTIGANDO PARA CONVERTIRTE EN UNA BLINK";
-    coreano.textContent = "행운";
+    tituloMensaje.textContent = "2 A 3 RESPUESTAS CORRECTAS";
+    textoMensaje.textContent = "SIGUE INVESTIGANDO PARA CONVERTIRTE EN UNA BLINK";
+    coreanoMensaje.textContent = "행운";
   } else {
-    // Para 0 o 1 respuesta correcta
-    titulo.textContent = "DE 0 A 1 RESPUESTA CORRECTA";
-    texto.textContent = "SUERTE A LA PROXIMA";
-    coreano.textContent = "힘내!";
+    tituloMensaje.textContent = "DE 0 A 1 RESPUESTA CORRECTA";
+    textoMensaje.textContent = "SUERTE A LA PROXIMA";
+    coreanoMensaje.textContent = "힘내!";
   }
 }
 
-// 4. Reiniciar la trivia
+// Reinicia el estado y la interfaz
 function reiniciarTrivia() {
-  resultados.forEach(function(_, i) {
-    resultados[i] = false;
-  });
+  resultados.fill(false);
 
   const todosLosBotones = document.querySelectorAll(".option-btn");
-  todosLosBotones.forEach(function(btn) {
-    btn.classList.remove("selected");
-  });
+  todosLosBotones.forEach((btn) => btn.classList.remove("selected"));
 
-  document.getElementById("resultado-mensaje").classList.add("hidden");
+  tarjetaMensaje.classList.add("hidden");
   actualizarContador();
 }
+
+// Construye y renderiza las preguntas usando atributos data-* en lugar de onclick
+function mostrarPreguntas() {
+  const bloques = document.querySelectorAll(".question-block");
+
+  todasLasPreguntas.forEach((opcionesRespuesta, indicePregunta) => {
+    const bloqueActual = bloques[indicePregunta];
+
+    if (bloqueActual) {
+      const botonesHTML = opcionesRespuesta
+        .map(
+          (opcion) => `
+            <button 
+              type="button" 
+              class="option-btn" 
+              data-pregunta="${indicePregunta}" 
+              data-correcta="${opcion.esCorrecta}">
+              ${opcion.texto}
+            </button>`
+        )
+        .join("");
+
+      bloqueActual.innerHTML = `
+        <div class="question-title">
+          <span class="q-badge">${indicePregunta + 1}</span>
+          ${enunciados[indicePregunta]}
+        </div>
+        <div class="options-grid">
+          ${botonesHTML}
+        </div>`;
+    }
+  });
+}
+
+
+// ==========================================
+// 4. MOSTRAR RESULTADOS / RENDERIZAR HTML
+// ==========================================
 
 mostrarPreguntas();
